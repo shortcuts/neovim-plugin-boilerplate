@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neovim-boilerplate.shrtcts.fr/sitemap.xml

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim plugin template in Lua, with tests, docs and CI</title>
+<meta name="description" content="A Neovim plugin template in Lua. Name your plugin, run one script, and get tests, generated help, linting, GitHub Actions and releases already set up.">
+<link rel="canonical" href="https://neovim-boilerplate.shrtcts.fr/">
+<meta name="theme-color" content="#14161b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="neovim-plugin-boilerplate">
+<meta property="og:title" content="Neovim plugin template in Lua, with tests, docs and CI">
+<meta property="og:description" content="Name your plugin, run one script, and write the code. Tests, help, linting, CI and releases are set up.">
+<meta property="og:url" content="https://neovim-boilerplate.shrtcts.fr/">
+<meta property="og:image" content="https://neovim-boilerplate.shrtcts.fr/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://neovim-boilerplate.shrtcts.fr/#website","name":"neovim-plugin-boilerplate","url":"https://neovim-boilerplate.shrtcts.fr/","inLanguage":"en"},
+{"@type":"SoftwareSourceCode","name":"neovim-plugin-boilerplate","description":"Neovim plugin template in Lua with tests, generated help, linting, CI and releases.","url":"https://neovim-boilerplate.shrtcts.fr/","codeRepository":"https://github.com/shortcuts/neovim-plugin-boilerplate","programmingLanguage":"Lua","runtimePlatform":"Neovim","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Clément Vannicatte","alternateName":"shortcuts","url":"https://shrtcts.fr/"}}]}
+</script>
+<style>
+@font-face{font-family:Figtree;font-weight:400 700;src:url(figtree.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;src:url(jetbrains-mono.woff2) format("woff2");font-display:swap}
+/* Neovim's own default colours, the ones you see before you install any theme. */
+:root{--ground:#14161b;--raised:#07080d;--ink:#e0e2ea;--soft:#a9adb8;--line:#2c2e33;--name:#b3f6c0;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--ground);color:var(--ink);font:18px/1.5 Figtree,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0 auto;max-width:1120px;padding:0 40px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--name);outline-offset:3px;border-radius:3px}
+h1,h2,h3,p,dl,dd,ol,pre{margin:0}
+code,pre,#name{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+code{font-size:.88em}
+/* Every place that takes the name of your plugin. */
+[data-n]{color:var(--name);overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:28px 0;flex-wrap:wrap}
+header strong{font-weight:700}
+nav{display:flex;gap:24px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(40px,5.6vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin-top:60px;text-wrap:balance}
+.namer{margin-top:40px}
+.namer label{display:block;font-weight:600}
+.line{display:flex;align-items:baseline;margin-top:4px;border-bottom:2px solid var(--name);font:500 clamp(22px,4.6vw,48px)/1.4 "JetBrains Mono",monospace;letter-spacing:-.04em}
+#name{flex:0 1 auto;min-width:4ch;max-width:100%;field-sizing:content;border:0;outline:0;padding:0;background:none;color:var(--name);font:inherit;letter-spacing:inherit}
+@supports not (field-sizing:content){#name{flex:1 1 0;width:100%}}
+.line span{color:var(--soft)}
+.namer:focus-within .line{border-bottom-color:var(--ink)}
+.help{margin-top:10px;color:var(--soft);font-size:16px}
+.lead{font-size:21px;line-height:1.45;max-width:32em;margin-top:24px;color:var(--soft);text-wrap:pretty}
+section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:60px;padding-top:104px}
+h2{font-size:31px;line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.rows>*{border-top:1px solid var(--line);padding:18px 0 19px}
+.rows>:first-child{border-top:0;padding-top:4px}
+dt,h3{font-size:18px;font-weight:700}
+dt code{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+dd,.rows p{color:var(--soft);max-width:36em}
+ol.rows{list-style:none;padding:0}
+.block{position:relative;margin-top:12px}
+pre{background:var(--raised);border-radius:8px;padding:16px 88px 16px 18px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.block button{position:absolute;right:8px;top:9px;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:var(--line);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
+.block button:hover{background:#4f5258}
+footer{margin-top:112px;border-top:1px solid var(--line);padding:24px 0 44px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){section{grid-template-columns:200px minmax(0,1fr);gap:40px}}
+@media(max-width:700px){
+html{font-size:17px}body{padding:0 20px}header{padding:20px 0;gap:4px 16px}nav{gap:16px}
+h1{margin-top:32px}.lead{font-size:19px}
+section{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:76px}
+pre{font-size:13px;padding-right:18px;padding-bottom:56px}.block button{top:auto;bottom:8px}
+footer{margin-top:84px}
+}
+</style>
+</head>
+<body>
+<header>
+<strong>neovim-plugin-boilerplate</strong>
+<nav aria-label="Page and project links"><a href="#start">Start</a><a href="https://github.com/shortcuts/neovim-plugin-boilerplate">GitHub</a></nav>
+</header>
+<main>
+<h1>Start your Neovim plugin with everything but the plugin.</h1>
+<div class="namer">
+<label for="name">Name it</label>
+<div class="line"><input id="name" value="my-awesome-plugin" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="help"><span>.nvim</span></div>
+<p class="help" id="help">The files and commands below take the name you type.</p>
+</div>
+<p class="lead">This is a Lua template for Neovim plugins. Tests, generated help, linting, CI and releases are set up, so your first commit can be a feature.</p>
+
+<section aria-labelledby="start">
+<h2 id="start">Three steps to your first line</h2>
+<ol class="rows">
+<li><h3>Create the repository</h3><p>With the GitHub CLI, or with “Use this template” on GitHub.</p>
+<div class="block"><pre tabindex="0"><code>gh repo create <span data-n="plugin">my-awesome-plugin</span>.nvim --template shortcuts/neovim-plugin-boilerplate --public --clone</code></pre></div></li>
+<li><h3>Give it your name</h3><p>The script renames the files and the placeholders. Then it fetches the test tools, writes the help and runs the tests. Put your own GitHub name first.</p>
+<div class="block"><pre tabindex="0"><code>cd <span data-n="plugin">my-awesome-plugin</span>.nvim
+USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin</span> REPOSITORY_NAME=<span data-n="plugin">my-awesome-plugin</span>.nvim make setup</code></pre></div></li>
+<li><h3>Write the plugin</h3><p>Users call your module like this, and you decide what happens next.</p>
+<div class="block"><pre tabindex="0"><code>require("<span data-n="plugin">my-awesome-plugin</span>").setup()</code></pre></div></li>
+</ol>
+</section>
+
+<section aria-labelledby="files">
+<h2 id="files">What you get</h2>
+<dl class="rows">
+<div><dt><code>lua/<span data-n="plugin">my-awesome-plugin</span>/</code></dt><dd>Your code. It starts with options, state, a log helper, and functions to enable, disable and toggle.</dd></div>
+<div><dt><code>plugin/<span data-n="plugin">my-awesome-plugin</span>.lua</code></dt><dd>The <code>:<span data-n="pascal">MyAwesomePlugin</span></code> command. It loads your code on first use.</dd></div>
+<div><dt><code>tests/</code></dt><dd>Tests with <a href="https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/test.lua">mini.test</a>, in a Neovim of their own. A first file is there to copy.</dd></div>
+<div><dt><code>doc/</code></dt><dd>Help pages, written from your code comments by <a href="https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/doc.lua">mini.doc</a>.</dd></div>
+<div><dt><code>.github/</code></dt><dd>The CI workflow, issue forms and a pull request template.</dd></div>
+<div><dt><code>README.md</code></dt><dd>A README to fill in, with install snippets for lazy.nvim, packer and vim-plug.</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="commands">
+<h2 id="commands">Every day after</h2>
+<dl class="rows">
+<div><dt><code>make test</code></dt><dd>Run the tests in a headless Neovim.</dd></div>
+<div><dt><code>make lint</code></dt><dd>Format the Lua code with StyLua and check it with luacheck.</dd></div>
+<div><dt><code>make documentation</code></dt><dd>Write the help pages again.</dd></div>
+<div><dt><code>git push</code></dt><dd>GitHub Actions checks the format, the help and the types, then tests on Neovim 0.9, 0.10, 0.11 and nightly. On <code>main</code>, release-please prepares the next version from your commit messages.</dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Questions</h2>
+<div class="rows">
+<div><h3>What do I need to install?</h3><p>Neovim, git and make. For linting, add <a href="https://github.com/JohnnyMorganz/StyLua#installation">StyLua</a> and luacheck. To test on nightly, add <a href="https://github.com/MordechaiHadad/bob">bob</a>.</p></div>
+<div><h3>Can I remove the parts I do not want?</h3><p>Yes. They are plain files in your repository, and nothing ties you to the template after the setup.</p></div>
+<div><h3>Which plugins started here?</h3><p><a href="https://github.com/shortcuts/no-neck-pain.nvim">no-neck-pain.nvim</a>, <a href="https://github.com/Cassin01/wf.nvim">wf.nvim</a> and <a href="https://github.com/OlegGulevskyy/better-ts-errors.nvim">better-ts-errors.nvim</a>.</p></div>
+</div>
+</section>
+</main>
+<footer><span>MIT licence</span><span>Made by <a href="https://shrtcts.fr/">shortcuts</a></span></footer>
+<script>
+const input = document.getElementById('name'), help = document.getElementById('help'), hint = help.textContent;
+// The setup script puts the name in file names, Lua modules and sed patterns, so keep it to what is safe in all three.
+const clean = (v) => v.trim().toLowerCase().replace(/\.nvim$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const pascal = (n) => n.split('-').map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+function rename() {
+  const name = clean(input.value) || 'my-awesome-plugin', names = { plugin: name, pascal: pascal(name) };
+  for (const e of document.querySelectorAll('[data-n]')) e.textContent = names[e.dataset.n];
+  help.textContent = input.value && input.value !== name ? `The files will use “${name}”.` : hint;
+}
+input.addEventListener('input', rename);
+input.addEventListener('change', () => { input.value = clean(input.value) || 'my-awesome-plugin'; rename(); });
+input.addEventListener('focus', () => input.select());
+rename();
+for (const pre of document.querySelectorAll('pre')) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = 'Copy'; b.setAttribute('aria-label', 'Copy the command');
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+  };
+  pre.after(b);
+}
+</script>
+</body>
+</html>

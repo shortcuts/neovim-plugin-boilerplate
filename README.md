@@ -79,7 +79,7 @@ USERNAME=my-github-username PLUGIN_NAME=my-awesome-plugin REPOSITORY_NAME=my-awe
 ##### File names
 
 ```sh
-rm -rf doc
+rm -rf doc site .github/workflows/pages.yml
 mv plugin/your-plugin-name.lua plugin/my-awesome-plugin.lua
 mv lua/your-plugin-name lua/my-awesome-plugin
 mv README_TEMPLATE.md README.md 
