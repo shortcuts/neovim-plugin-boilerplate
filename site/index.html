@@ -50,6 +50,11 @@ h1{font-size:clamp(40px,5.6vw,70px);line-height:1.04;letter-spacing:-.035em;font
 .namer:focus-within .line{border-bottom-color:var(--ink)}
 .help{margin-top:10px;color:var(--soft);font-size:16px}
 .lead{font-size:21px;line-height:1.45;max-width:32em;margin-top:24px;color:var(--soft);text-wrap:pretty}
+.go{margin-top:30px}
+.gh{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;font-weight:600;padding:0 16px 0 18px;background:var(--name);color:var(--ground);font:600 16px "JetBrains Mono",monospace}
+.gh svg{fill:currentColor}
+.gh::after{content:"";width:.6em;height:1.25em;background:currentColor;opacity:0}
+.gh:hover::after,.gh:focus-visible::after{opacity:1}
 section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:60px;padding-top:104px}
 h2{font-size:31px;line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .rows>*{border-top:1px solid var(--line);padding:18px 0 19px}
@@ -76,7 +81,7 @@ footer{margin-top:84px}
 <body>
 <header>
 <strong>neovim-plugin-boilerplate</strong>
-<nav aria-label="Page and project links"><a href="#start">Start</a><a href="https://github.com/shortcuts/neovim-plugin-boilerplate">GitHub</a></nav>
+<nav aria-label="Page and project links"><a href="#start">Start</a></nav>
 </header>
 <main>
 <h1>Start your Neovim plugin with everything but the plugin.</h1>
@@ -86,6 +91,7 @@ footer{margin-top:84px}
 <p class="help" id="help">The files and commands below take the name you type.</p>
 </div>
 <p class="lead">This is a Lua template for Neovim plugins. Tests, generated help, linting, CI and releases are set up, so your first commit can be a feature.</p>
+<p class="go"><a class="gh" href="https://github.com/shortcuts/neovim-plugin-boilerplate"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.400-1.400-1.800-1.400-1.800-1-.7.1-.7.1-.7 1.200 0 1.900 1.200 1.900 1.200 1 1.800 2.800 1.300 3.500 1 0-.8.4-1.300.7-1.600-2.700-.3-5.500-1.300-5.500-6 0-1.200.5-2.300 1.300-3.100-.2-.4-.6-1.600 0-3.200 0 0 1-.3 3.400 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.6 1.600.2 2.800 0 3.200.9.8 1.300 1.900 1.300 3.200 0 4.600-2.800 5.600-5.500 5.900.5.4.9 1 .9 2.200v3.300c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>View on GitHub</a></p>
 
 <section aria-labelledby="start">
 <h2 id="start">Three steps to your first line</h2>
