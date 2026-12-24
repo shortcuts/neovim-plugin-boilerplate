@@ -84,24 +84,24 @@ footer{margin-top:84px}
 <nav aria-label="Page and project links"><a href="#start">Start</a></nav>
 </header>
 <main>
-<h1>Start your Neovim plugin with everything but the plugin.</h1>
+<h1>A template for Neovim plugins.</h1>
 <div class="namer">
 <label for="name">Name it</label>
 <div class="line"><input id="name" value="my-awesome-plugin" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="help"><span>.nvim</span></div>
 <p class="help" id="help">The files and commands below take the name you type.</p>
 </div>
-<p class="lead">This is a Lua template for Neovim plugins. Tests, generated help, linting, CI and releases are set up, so your first commit can be a feature.</p>
+<p class="lead">It is written in Lua. Tests, generated help, linting, CI and releases are already set up.</p>
 <p class="go"><a class="gh" href="https://github.com/shortcuts/neovim-plugin-boilerplate"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.400-1.400-1.800-1.400-1.800-1-.7.1-.7.1-.7 1.200 0 1.900 1.200 1.900 1.200 1 1.800 2.800 1.300 3.500 1 0-.8.4-1.300.7-1.600-2.700-.3-5.500-1.300-5.500-6 0-1.200.5-2.300 1.300-3.100-.2-.4-.6-1.600 0-3.200 0 0 1-.3 3.400 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.6 1.600.2 2.800 0 3.200.9.8 1.300 1.900 1.300 3.200 0 4.600-2.800 5.600-5.500 5.900.5.4.9 1 .9 2.200v3.300c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>View on GitHub</a></p>
 
 <section aria-labelledby="start">
-<h2 id="start">Three steps to your first line</h2>
+<h2 id="start">Setup</h2>
 <ol class="rows">
 <li><h3>Create the repository</h3><p>With the GitHub CLI, or with “Use this template” on GitHub.</p>
 <div class="block"><pre tabindex="0"><code>gh repo create <span data-n="plugin">my-awesome-plugin</span>.nvim --template shortcuts/neovim-plugin-boilerplate --public --clone</code></pre></div></li>
 <li><h3>Give it your name</h3><p>The script renames the files and the placeholders. Then it fetches the test tools, writes the help and runs the tests. Put your own GitHub name first.</p>
 <div class="block"><pre tabindex="0"><code>cd <span data-n="plugin">my-awesome-plugin</span>.nvim
 USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin</span> REPOSITORY_NAME=<span data-n="plugin">my-awesome-plugin</span>.nvim make setup</code></pre></div></li>
-<li><h3>Write the plugin</h3><p>Users call your module like this, and you decide what happens next.</p>
+<li><h3>Write the plugin</h3><p>Users call your module like this.</p>
 <div class="block"><pre tabindex="0"><code>require("<span data-n="plugin">my-awesome-plugin</span>").setup()</code></pre></div></li>
 </ol>
 </section>
@@ -119,12 +119,12 @@ USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin<
 </section>
 
 <section aria-labelledby="commands">
-<h2 id="commands">Every day after</h2>
+<h2 id="commands">Commands</h2>
 <dl class="rows">
 <div><dt><code>make test</code></dt><dd>Run the tests in a headless Neovim.</dd></div>
 <div><dt><code>make lint</code></dt><dd>Format the Lua code with StyLua and check it with luacheck.</dd></div>
 <div><dt><code>make documentation</code></dt><dd>Write the help pages again.</dd></div>
-<div><dt><code>git push</code></dt><dd>GitHub Actions checks the format, the help and the types, then tests on Neovim 0.9, 0.10, 0.11 and nightly. On <code>main</code>, release-please prepares the next version from your commit messages.</dd></div>
+<div><dt>GitHub Actions</dt><dd>On a pull request and on a push to <code>main</code>, it checks the format, the help and the types, then tests on Neovim 0.9, 0.10, 0.11 and nightly. On <code>main</code>, release-please prepares the next version from your commit messages.</dd></div>
 </dl>
 </section>
 
@@ -133,7 +133,7 @@ USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin<
 <div class="rows">
 <div><h3>What do I need to install?</h3><p>Neovim, git and make. For linting, add <a href="https://github.com/JohnnyMorganz/StyLua#installation">StyLua</a> and luacheck. To test on nightly, add <a href="https://github.com/MordechaiHadad/bob">bob</a>.</p></div>
 <div><h3>Can I remove the parts I do not want?</h3><p>Yes. They are plain files in your repository, and nothing ties you to the template after the setup.</p></div>
-<div><h3>Which plugins started here?</h3><p><a href="https://github.com/shortcuts/no-neck-pain.nvim">no-neck-pain.nvim</a>, <a href="https://github.com/Cassin01/wf.nvim">wf.nvim</a> and <a href="https://github.com/OlegGulevskyy/better-ts-errors.nvim">better-ts-errors.nvim</a>.</p></div>
+<div><h3>Which plugins use it?</h3><p><a href="https://no-neck-pain.shrtcts.fr/">no-neck-pain.nvim</a>, <a href="https://github.com/Cassin01/wf.nvim">wf.nvim</a> and <a href="https://github.com/OlegGulevskyy/better-ts-errors.nvim">better-ts-errors.nvim</a>.</p></div>
 </div>
 </section>
 </main>
