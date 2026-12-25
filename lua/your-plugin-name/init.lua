@@ -18,12 +18,16 @@ function YourPluginName.enable(scope)
         _G.YourPluginName.config = config.options
     end
 
-    main.toggle(scope or "public_api_enable")
+    main.enable(scope or "public_api_enable")
 end
 
 --- Disables the plugin, clear highlight groups and autocmds, closes side buffers and resets the internal state.
 function YourPluginName.disable()
-    main.toggle("public_api_disable")
+    if _G.YourPluginName.config == nil then
+        _G.YourPluginName.config = config.options
+    end
+
+    main.disable("public_api_disable")
 end
 
 -- setup YourPluginName options and merge them with user provided ones.

@@ -1,4 +1,4 @@
--- imported from https://github.com/echasnovski/mini.nvim
+-- imported from https://github.com/nvim-mini/mini.nvim
 local Helpers = {}
 
 -- Add extra expectations
@@ -7,17 +7,6 @@ Helpers.expect = vim.deepcopy(MiniTest.expect)
 local function error_message(str, pattern)
     return string.format("Pattern: %s\nObserved string: %s", vim.inspect(pattern), str)
 end
-
-Helpers.expect.buf_width = MiniTest.new_expectation(
-    "variable in child process matches",
-    function(child, field, value)
-        return Helpers.expect.equality(
-            child.lua_get("vim.api.nvim_win_get_width(_G.YourPluginName.state." .. field .. ")"),
-            value
-        )
-    end,
-    error_message
-)
 
 Helpers.expect.global = MiniTest.new_expectation(
     "variable in child process matches",
@@ -91,17 +80,6 @@ Helpers.new_child_neovim = function()
 
     child.wait = function(ms)
         child.loop.sleep(ms or 10)
-    end
-
-    child.nnp = function()
-        child.cmd("YourPluginName")
-        child.wait()
-    end
-
-    child.get_wins_in_tab = function(tab)
-        tab = tab or "_G.YourPluginName.state.active_tab"
-
-        return child.lua_get("vim.api.nvim_tabpage_list_wins(" .. tab .. ")")
     end
 
     child.list_buffers = function()

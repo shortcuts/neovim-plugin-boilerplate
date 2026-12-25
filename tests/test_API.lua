@@ -1,6 +1,6 @@
 local Helpers = dofile("tests/helpers.lua")
 
--- See https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/test.lua for more documentation
+-- See https://github.com/nvim-mini/mini.nvim/blob/main/lua/mini/test.lua for more documentation
 
 local child = Helpers.new_child_neovim()
 
@@ -47,6 +47,29 @@ T["setup()"]["overrides default values"] = function()
     -- assert the value, and the type
     Helpers.expect.config(child, "debug", true)
     Helpers.expect.config_type(child, "debug", "boolean")
+end
+
+-- Tests related to the public methods and the user command.
+T["enable() and disable() are idempotent"] = function()
+    child.lua([[require('your-plugin-name').setup()]])
+
+    for _ = 1, 2 do
+        child.lua([[require('your-plugin-name').enable()]])
+        Helpers.expect.state(child, "enabled", true)
+    end
+
+    for _ = 1, 2 do
+        child.lua([[require('your-plugin-name').disable()]])
+        Helpers.expect.state(child, "enabled", false)
+    end
+end
+
+T[":YourPluginName toggles the plugin"] = function()
+    child.cmd("YourPluginName")
+    Helpers.expect.state(child, "enabled", true)
+
+    child.cmd("YourPluginName")
+    Helpers.expect.state(child, "enabled", false)
 end
 
 return T
