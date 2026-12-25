@@ -40,6 +40,23 @@ _[GIF version of the showcase video for mobile users](SHOWCASE_GIF_LINK)_
 <tr>
 <td>
 
+`vim.pack` (built in Neovim 0.12+)
+
+</td>
+<td>
+
+```lua
+-- stable version
+vim.pack.add({{ src = "https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME", version = "stable" }})
+-- dev version
+vim.pack.add({"https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME"})
+```
+
+</td>
+</tr>
+<tr>
+<td>
+
 [wbthomason/packer.nvim](https://github.com/wbthomason/packer.nvim)
 
 </td>
@@ -47,9 +64,9 @@ _[GIF version of the showcase video for mobile users](SHOWCASE_GIF_LINK)_
 
 ```lua
 -- stable version
-use {"YOUR_REPOSITORY_NAME", tag = "*" }
+use {"YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME", tag = "*" }
 -- dev version
-use {"YOUR_REPOSITORY_NAME"}
+use {"YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME"}
 ```
 
 </td>
@@ -62,11 +79,11 @@ use {"YOUR_REPOSITORY_NAME"}
 </td>
 <td>
 
-```lua
--- stable version
-Plug "YOUR_REPOSITORY_NAME", { "tag": "*" }
--- dev version
-Plug "YOUR_REPOSITORY_NAME"
+```vim
+" stable version
+Plug 'YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME', { 'tag': '*' }
+" dev version
+Plug 'YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME'
 ```
 
 </td>
@@ -81,9 +98,9 @@ Plug "YOUR_REPOSITORY_NAME"
 
 ```lua
 -- stable version
-require("lazy").setup({{"YOUR_REPOSITORY_NAME", version = "*"}})
+require("lazy").setup({{"YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME", version = "*"}})
 -- dev version
-require("lazy").setup({"YOUR_REPOSITORY_NAME"})
+require("lazy").setup({"YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME"})
 ```
 
 </td>
@@ -115,9 +132,9 @@ require("your-plugin-name").setup({
 
 ## 🧰 Commands
 
-|   Command   |         Description        |
-|-------------|----------------------------|
-|  `:Toggle`  |     Enables the plugin.    |
+|      Command      |      Description     |
+|-------------------|----------------------|
+| `:YourPluginName` | Toggles the plugin.  |
 
 ## ⌨ Contributing
 
