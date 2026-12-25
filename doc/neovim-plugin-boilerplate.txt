@@ -1,5 +1,3 @@
-==============================================================================
-------------------------------------------------------------------------------
                                                        *YourPluginName.toggle()*
                            `YourPluginName.toggle`()
 Toggle the plugin by calling the `enable`/`disable` methods respectively.
