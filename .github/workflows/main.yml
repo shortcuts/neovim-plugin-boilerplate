@@ -6,42 +6,55 @@ on:
   pull_request:
     types: [opened, synchronize]
 
-env:
-  LUA_LS_VERSION: 3.7.4
-
 concurrency:
-  group: github.head_ref
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     name: lint
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: JohnnyMorganz/stylua-action@v4
+      - uses: JohnnyMorganz/stylua-action@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           version: latest
           args: --check . -g '*.lua' -g '!deps/'
 
+  luals:
+    runs-on: ubuntu-latest
+    name: luals
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: restore luals cache
+        uses: actions/cache@v6
+        with:
+          path: .ci/lua-ls
+          key: luals-${{ runner.os }}-${{ hashFiles('.luals-version') }}
+
+      - name: run luals
+        run: make luals
+
   documentation:
     runs-on: ubuntu-latest
     name: documentation
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
+      - uses: actions/checkout@v7
 
       - name: setup neovim
         uses: rhysd/action-setup-vim@v1
         with:
           neovim: true
-          version: v0.11.3
+          version: v0.13.0
 
       - name: generate documentation
-        run: make documentation-ci
+        run: make documentation
 
       - name: check docs diff
         run: exit $(git status --porcelain doc | wc -l | tr -d " ")
@@ -49,28 +62,18 @@ jobs:
   tests:
     needs:
       - lint
+      - luals
       - documentation
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 3
+    continue-on-error: ${{ matrix.neovim_version == 'nightly' }}
     strategy:
+      fail-fast: false
       matrix:
-        neovim_version: ['v0.9.5', 'v0.10.1', 'v0.11.3']
+        neovim_version: ['v0.10.4', 'v0.11.7', 'v0.12.7', 'v0.13.0', 'nightly']
 
     steps:
-      - uses: actions/checkout@v4
-
-      - run: date +%F > todays-date
-
-      - name: restore luals cache
-        uses: actions/cache@v4
-        id: cache
-        with:
-          path: .ci/lua-ls
-          key: ${{ env.LUA_LS_VERSION }}
-
-      - name: setup luals
-        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
-        run: mkdir -p .ci/lua-ls && curl -sL "https://github.com/LuaLS/lua-language-server/releases/download/${{ env.LUA_LS_VERSION }}/lua-language-server-${{ env.LUA_LS_VERSION }}-linux-x64.tar.gz" | tar xzf - -C "${PWD}/.ci/lua-ls"
+      - uses: actions/checkout@v7
 
       - name: setup neovim
         uses: rhysd/action-setup-vim@v1
@@ -78,59 +81,8 @@ jobs:
           neovim: true
           version: ${{ matrix.neovim_version }}
 
-      - name: run luals
-        run: |
-          export PATH="${PWD}/.ci/lua-ls/bin:${PATH}"
-          nvim --version
-          make luals-ci
-
       - name: run tests
-        run: make test-ci
-
-  tests-nightly:
-    needs:
-      - lint
-      - documentation
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
-    continue-on-error: true
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - run: date +%F > todays-date
-
-      - name: restore cache for today's nightly.
-        uses: actions/cache@v4
-        with:
-          path: _neovim
-          key: ${{ runner.os }}-x64-${{ hashFiles('todays-date') }}
-
-      - name: restore luals cache
-        uses: actions/cache@v4
-        id: cache
-        with:
-          path: .ci/lua-ls
-          key: ${{ env.LUA_LS_VERSION }}
-
-      - name: setup luals
-        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
-        run: mkdir -p .ci/lua-ls && curl -sL "https://github.com/LuaLS/lua-language-server/releases/download/${{ env.LUA_LS_VERSION }}/lua-language-server-${{ env.LUA_LS_VERSION }}-linux-x64.tar.gz" | tar xzf - -C "${PWD}/.ci/lua-ls"
-
-      - name: setup neovim
-        uses: rhysd/action-setup-vim@v1
-        with:
-          neovim: true
-          version: nightly
-
-      - name: run luals
-        run: |
-          export PATH="${PWD}/.ci/lua-ls/bin:${PATH}"
-          nvim --version
-          make luals-ci
-
-      - name: run tests
-        run: make test-ci
+        run: make test
 
   release:
     name: release
@@ -138,10 +90,14 @@ jobs:
     needs:
       - tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: google-github-actions/release-please-action@v4
+      - uses: googleapis/release-please-action@v5
         id: release
         with:
           release-type: simple
@@ -152,7 +108,6 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email github-actions[bot]@users.noreply.github.com
-          git remote add gh-token "https://${{ secrets.GITHUB_TOKEN }}@github.com/google-github-actions/release-please-action.git"
           git tag -d stable || true
           git push origin :stable || true
           git tag -a stable -m "Last Stable Release"

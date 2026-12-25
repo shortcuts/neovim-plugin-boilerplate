@@ -111,8 +111,8 @@ USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin<
 <dl class="rows">
 <div><dt><code>lua/<span data-n="plugin">my-awesome-plugin</span>/</code></dt><dd>Your code. It starts with options, state, a log helper, and functions to enable, disable and toggle.</dd></div>
 <div><dt><code>plugin/<span data-n="plugin">my-awesome-plugin</span>.lua</code></dt><dd>The <code>:<span data-n="pascal">MyAwesomePlugin</span></code> command. It loads your code on first use.</dd></div>
-<div><dt><code>tests/</code></dt><dd>Tests with <a href="https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/test.lua">mini.test</a>, in a Neovim of their own. A first file is there to copy.</dd></div>
-<div><dt><code>doc/</code></dt><dd>Help pages, written from your code comments by <a href="https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/doc.lua">mini.doc</a>.</dd></div>
+<div><dt><code>tests/</code></dt><dd>Tests with <a href="https://github.com/nvim-mini/mini.nvim/blob/main/lua/mini/test.lua">mini.test</a>, in a Neovim of their own. A first file is there to copy.</dd></div>
+<div><dt><code>doc/</code></dt><dd>Help pages, written from your code comments by <a href="https://github.com/nvim-mini/mini.nvim/blob/main/lua/mini/doc.lua">mini.doc</a>.</dd></div>
 <div><dt><code>.github/</code></dt><dd>The CI workflow, issue forms and a pull request template.</dd></div>
 <div><dt><code>README.md</code></dt><dd>A README to fill in, with install snippets for lazy.nvim, packer and vim-plug.</dd></div>
 </dl>
@@ -122,16 +122,16 @@ USERNAME=my-github-username PLUGIN_NAME=<span data-n="plugin">my-awesome-plugin<
 <h2 id="commands">Commands</h2>
 <dl class="rows">
 <div><dt><code>make test</code></dt><dd>Run the tests in a headless Neovim.</dd></div>
-<div><dt><code>make lint</code></dt><dd>Format the Lua code with StyLua and check it with luacheck.</dd></div>
+<div><dt><code>make lint</code></dt><dd>Format the Lua code with StyLua.</dd></div>
 <div><dt><code>make documentation</code></dt><dd>Write the help pages again.</dd></div>
-<div><dt>GitHub Actions</dt><dd>On a pull request and on a push to <code>main</code>, it checks the format, the help and the types, then tests on Neovim 0.9, 0.10, 0.11 and nightly. On <code>main</code>, release-please prepares the next version from your commit messages.</dd></div>
+<div><dt>GitHub Actions</dt><dd>On a pull request and on a push to <code>main</code>, it checks the format, the help and the types, then tests on Neovim 0.10 to 0.13 and nightly. On <code>main</code>, release-please prepares the next version from your commit messages.</dd></div>
 </dl>
 </section>
 
 <section aria-labelledby="questions">
 <h2 id="questions">Questions</h2>
 <div class="rows">
-<div><h3>What do I need to install?</h3><p>Neovim, git and make. For linting, add <a href="https://github.com/JohnnyMorganz/StyLua#installation">StyLua</a> and luacheck. To test on nightly, add <a href="https://github.com/MordechaiHadad/bob">bob</a>.</p></div>
+<div><h3>What do I need to install?</h3><p>Neovim, git and make. For linting, add <a href="https://github.com/JohnnyMorganz/StyLua#installation">StyLua</a>. To test on another Neovim version, add <a href="https://github.com/MordechaiHadad/bob">bob</a>.</p></div>
 <div><h3>Can I remove the parts I do not want?</h3><p>Yes. They are plain files in your repository, and nothing ties you to the template after the setup.</p></div>
 <div><h3>Which plugins use it?</h3><p><a href="https://no-neck-pain.shrtcts.fr/">no-neck-pain.nvim</a>, <a href="https://github.com/Cassin01/wf.nvim">wf.nvim</a> and <a href="https://github.com/OlegGulevskyy/better-ts-errors.nvim">better-ts-errors.nvim</a>.</p></div>
 </div>

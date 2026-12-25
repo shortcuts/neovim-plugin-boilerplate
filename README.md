@@ -13,16 +13,16 @@
   - CODEOWNERS file for PR auto-assign
   - Issue forms and PR templates
   - README.md template
-- Generated Neovim documentation with [mini.nvim `doc` plugin](https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/doc.lua)
-- Test runner with [mini.nvim `test` plugin](https://github.com/echasnovski/mini.nvim/blob/main/lua/mini/test.lua)
-    - Versioned testing with available with [`bob`](https://github.com/MordechaiHadad/bob)
-- Automatic releases (CD) with [release-please-action](https://github.com/google-github-actions/release-please-action)
+- Generated Neovim documentation with [mini.nvim `doc` plugin](https://github.com/nvim-mini/mini.nvim/blob/main/lua/mini/doc.lua)
+- Test runner with [mini.nvim `test` plugin](https://github.com/nvim-mini/mini.nvim/blob/main/lua/mini/test.lua)
+    - Versioned testing with [`bob`](https://github.com/MordechaiHadad/bob)
+- Automatic releases (CD) with [release-please-action](https://github.com/googleapis/release-please-action)
 - Linting with [Stylua](https://github.com/JohnnyMorganz/StyLua)
 - Static analysis with LuaLS (inspired by [lukas-reineke/ci-template.nvim](https://github.com/lukas-reineke/ci-template.nvim))
 - GitHub Actions Pipeline:
   - Lint with [Stylua](https://github.com/JohnnyMorganz/StyLua)
   - Static analysis with LuaLS
-  - Versioned testing (0.9.x, 0.10.x and Nightly by default)
+  - Versioned testing (0.10.x, 0.11.x, 0.12.x, 0.13.x and Nightly by default)
   - Generated documentation analysis
   - Minimal run time with caching capabilities, ideal for free-plans
 
@@ -79,18 +79,18 @@ USERNAME=my-github-username PLUGIN_NAME=my-awesome-plugin REPOSITORY_NAME=my-awe
 ##### File names
 
 ```sh
-rm -rf doc site .github/workflows/pages.yml
+rm -rf doc CHANGELOG.md FUNDING.yml site .github/workflows/pages.yml
 mv plugin/your-plugin-name.lua plugin/my-awesome-plugin.lua
 mv lua/your-plugin-name lua/my-awesome-plugin
-mv README_TEMPLATE.md README.md 
+mv README_TEMPLATE.md README.md
+mv .github/CODEOWNERS_TEMPLATE .github/CODEOWNERS
 mv .github/ISSUE_TEMPLATE/Bug_report_template.yml .github/ISSUE_TEMPLATE/Bug_report.yml
-
 ```
 
 ##### Search and replace placeholder occurrences:
 
 ```vim
-:vimgrep /YourPluginName/ **/*
+:vimgrep /YourPluginName/ **/* .github/**
 :cfdo %s/YourPluginName/MyAwesomePlugin/g | update
 
 :vimgrep /your-plugin-name/ **/* .github/**
@@ -99,7 +99,7 @@ mv .github/ISSUE_TEMPLATE/Bug_report_template.yml .github/ISSUE_TEMPLATE/Bug_rep
 :vimgrep /YOUR_GITHUB_USERNAME/ .github/** **/*.md
 :cfdo %s/YOUR_GITHUB_USERNAME/shortcuts/g | update
 
-:vimgrep /YOUR_REPOSITORY_NAME/ **/*.md
+:vimgrep /YOUR_REPOSITORY_NAME/ .github/** **/*.md
 :cfdo %s/YOUR_REPOSITORY_NAME/my-awesome-plugin.nvim/g | update
 ```
 
@@ -109,7 +109,10 @@ You can now start writing your plugin, make sure the following commands work:
 1. `make deps` to install docs/tests dependencies
 2. `make lint` to format the code
 3. `make documentation` to generate the documentation
-4. `make test` to run the tests
+4. `make test` to run the tests, or `make test-0.10.4` to run them on a given Neovim version
+5. `make luals` to run the static analysis
+
+The release job opens pull requests. Allow it in your repository: `Settings > Actions > General > Allow GitHub Actions to create and approve pull requests`.
 
 Enjoy!
 
