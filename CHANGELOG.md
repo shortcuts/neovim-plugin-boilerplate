@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.1.0](https://github.com/shortcuts/neovim-plugin-boilerplate/compare/v3.0.2...v3.1.0) (2026-12-25)
+
+
+### Features
+
+* support Neovim 0.13 and drop 0.9 ([5a88687](https://github.com/shortcuts/neovim-plugin-boilerplate/commit/5a8868715419dc2d69a201123b3297786fa5dd1f))
+
+
+### Bug Fixes
+
+* make enable() and disable() idempotent ([60f708a](https://github.com/shortcuts/neovim-plugin-boilerplate/commit/60f708a84e7ca8ad843d5d53135dc5cfda92f88e))
+* **setup:** replace the boilerplate's own GitHub files ([c972dea](https://github.com/shortcuts/neovim-plugin-boilerplate/commit/c972dea0c4b1dd93f46a4a46916d37e27742e176))
+
 ## [3.0.2](https://github.com/shortcuts/neovim-plugin-boilerplate/compare/v3.0.1...v3.0.2) (2025-08-31)
 
 
